@@ -1,0 +1,18 @@
+# Secrets (none are used in this project, but never commit these)
+.env
+*.key
+
+# macOS / Python noise
+.DS_Store
+__pycache__/
+*.pyc
+
+# Raw survey rows stay on the team's machine (privacy); only the summary in research/ is shared
+survey/
+
+# Third-party material we have the right to use for analysis but not to redistribute
+research/statista/
+research/smartcare-teardown/
+
+# Team photos and institute logo: used to build the deck, not needed in the repo
+assets/
