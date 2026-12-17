@@ -16,3 +16,8 @@ research/smartcare-teardown/
 
 # Team photos and institute logo: used to build the deck, not needed in the repo
 assets/
+
+# Font downloads (the deck uses the installed Montserrat; not needed in the repo)
+*.zip
+*.ttf
+*.otf
