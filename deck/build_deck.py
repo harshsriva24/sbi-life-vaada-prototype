@@ -60,6 +60,8 @@ def para_height(runs, width_in, base, bold, ls):
         cur += wf
     return lines*mx*1.22*(ls or 1.0)/72, lines
 WARN = []; CUR = [0]
+SCALE = 1.2          # global text scale: small text grows by 20%, fading out to 1.0 for sizes of 14pt and up
+def S(z): return z*(1+(SCALE-1)*min(1.0, max(0.0, (14-z)/4.0))) if z < 14 else z
 
 # ---------------- python-pptx helpers ----------------
 prs = Presentation(); prs.slide_width = Inches(13.333); prs.slide_height = Inches(7.5); BLANK = prs.slide_layouts[6]
@@ -88,10 +90,11 @@ def T(s, x, y, w, h, paras, size=9, color=TXT, bold=False, align="l", anchor="t"
         if ls: para.line_spacing = ls
         para.space_after = Pt(after)
         runs = p if isinstance(p, list) else [(p, {})]
+        runs = [(t_, {**o, "size": S(o.get("size", size))}) for t_, o in runs]
         for txt, o in runs:
-            r = para.add_run(); r.text = txt; f = r.font; f.name = FONT; f.size = Pt(o.get("size", size))
+            r = para.add_run(); r.text = txt; f = r.font; f.name = FONT; f.size = Pt(o["size"])
             f.bold = o.get("bold", bold); f.italic = o.get("italic", italic); f.color.rgb = rgb(o.get("color", color))
-        hh, _ = para_height(runs, w, size, bold, ls); tot += hh + after/72
+        hh, _ = para_height(runs, w, S(size), bold, ls); tot += hh + after/72
     if tot > h+0.04:
         first = "".join(t for t, _ in (paras[0] if isinstance(paras[0], list) else [(paras[0], {})]))[:42]
         WARN.append(f"slide {CUR[0]}: text needs {tot:.2f}in, box {h:.2f}in  «{first}»")
@@ -110,7 +113,7 @@ def card(s, x, y, w, h, title=None, tcolor=MAG, fill=WHITE, line=BORD):
 def stat(s, x, y, w, h, big, cap, color=INDIGO, bs=15, cs=7, fill=SOFT, line=None):
     R(s, x, y, w, h, fill=fill, line=line, rad=0.07)
     T(s, x+0.1, y+0.05, w-0.2, 0.3, [[B(big, color=color, size=bs)]])
-    T(s, x+0.1, y+0.05+bs*1.3/72, w-0.2, h-0.1-bs*1.3/72, [[(cap, {"size": cs, "color": MUT})]], ls=1.0)
+    T(s, x+0.1, y+0.05+S(bs)*1.3/72, w-0.2, h-0.1-S(bs)*1.3/72, [[(cap, {"size": cs, "color": MUT})]], ls=1.0)
 def pill(s, x, y, w, text, fill=MAG, color=WHITE, size=7.5, h=0.24):
     R(s, x, y, w, h, fill=fill, line=None, rad=h/2); T(s, x, y, w, h, [[B(text, color=color, size=size)]], align="c", anchor="m")
 def num(s, x, y, d, n, fill=MAG, color=WHITE, size=10):
@@ -128,7 +131,7 @@ def header(s, tag, title_runs, tag_fill=MAG):
     R(s, 0.4, 0.66, 0.07, 0.56, fill=MAG, line=None, rad=0.03)
     T(s, 0.6, 0.62, 12.33, 0.66, [title_runs], size=17, bold=True, color=INDIGO, ls=0.98, anchor="m")
 def footer(s, n, note):
-    T(s, 0.4, 7.12, 11.9, 0.3, [[(note, {"size": 6.4, "color": MUT})]], ls=1.0)
+    T(s, 0.4, 7.12, 11.9, 0.3, [[(note, {"size": 5.8, "color": MUT})]], ls=1.0)
     T(s, 12.2, 7.16, 0.73, 0.2, [[B(str(n), color=MUT, size=7.5)]], align="r")
 def strip(s, y, head, runs, h=0.5, fill=INDIGO):
     R(s, 0.4, y, 12.53, h, fill=fill, line=None, rad=0.08)
@@ -156,6 +159,7 @@ def set_skip(axis, n):
     if nm is not None: nm.addprevious(sk)
 def chart(s, kind, x, y, w, h, cats, series, colors, legend=False, labels=True, fmt="0", maxv=None, minv=0, gap=45, overlap=None,
           fs=7.2, point_colors=None, lab_pos=None, lab_colors=None, show_val=False, grid=False, reverse=False, lw=2.25, skip=None, lab_size=None, nolab=()):
+    fs = S(fs); lab_size = S(lab_size) if lab_size else None
     cd = CategoryChartData(); cd.categories = cats
     for n, v in series: cd.add_series(n, v)
     gf = s.shapes.add_chart(kind, Inches(x), Inches(y), Inches(w), Inches(h), cd); ch = gf.chart
@@ -195,7 +199,7 @@ def chart(s, kind, x, y, w, h, cats, series, colors, legend=False, labels=True, 
             dl.font.color.rgb = rgb((lab_colors or [TXT]*len(colors))[i])
             if lab_pos: dl.position = lab_pos
     return ch
-def pt_label(ch, idx, text, color, pos=XL_LABEL_POSITION.ABOVE, size=7.2):
+def pt_label(ch, idx, text, color, pos=XL_LABEL_POSITION.ABOVE, size=8.6):
     ser = ch.plots[0].series[0]; p = ser.points[idx]
     p.marker.style = XL_MARKER_STYLE.CIRCLE; p.marker.size = 7; p.marker.format.fill.solid(); p.marker.format.fill.fore_color.rgb = rgb(color); p.marker.format.line.color.rgb = rgb(WHITE)
     dl = p.data_label; dl.position = pos; tf = dl.text_frame; tf.text = text
@@ -247,21 +251,21 @@ T(s, 7.6, 7.08, 5.2, 0.22, [[C("Working prototype, EN + हिन्दी  ·  
 s = new_slide()
 header(s, "01  DIAGNOSIS", [("Young India is not refusing cover. It has nowhere to start: ", {}), C("SmartCare begins at a policy number", MAG), (", and a first-salary customer has none.", {})])
 Y0 = 1.36
-card(s, 0.4, Y0, 4.0, 2.5, "LIFE INSURANCE IS SHRINKING AS A SHARE OF THE ECONOMY")
+card(s, 0.4, Y0, 4.0, 2.5, "LIFE INSURANCE: A SHRINKING SHARE OF GDP")
 pen = [(a, b) for a, b in MK["penetration_life"] if isinstance(b, (int, float))]
 cats = [(a.replace("FY 20", "FY") if i % 4 == 0 or i == len(pen)-1 else "") for i, (a, b) in enumerate(pen)]
 ch = chart(s, XL_CHART_TYPE.LINE, 0.42, Y0+0.3, 3.95, 1.82, cats, [("Life penetration, % of GDP", [b for a, b in pen])], [INDIGO], labels=False, minv=2, maxv=5, show_val=True, grid=True, fmt="0.0", skip=1, fs=7)
 ipk = max(range(len(pen)), key=lambda i: pen[i][1]); pt_label(ch, ipk, f"{pen[ipk][1]}% (FY10)", MAG); pt_label(ch, len(pen)-1, "2.7%", CORAL, XL_LABEL_POSITION.BELOW)
-T(s, 0.54, Y0+2.14, 3.75, 0.32, [[("Life penetration (premium as % of GDP), FY02 to FY25: down from 4.6% to 2.7% while the economy grew.", {"size": 6.8, "color": MUT})]], ls=1.0)
+T(s, 0.54, Y0+2.14, 3.75, 0.32, [[("Life premium as % of GDP: down from 4.6% (FY10) to 2.7% (FY25).", {"size": 6.8, "color": MUT})]], ls=1.0)
 card(s, 0.4, Y0+2.58, 4.0, 2.5, "AWARE → CONSIDER → OWN: WHERE THE LEAK IS  (n=1,651)")
 fun = MK["funnel"]
 chart(s, XL_CHART_TYPE.BAR_CLUSTERED, 0.45, Y0+2.84, 3.9, 1.12, ["Aware of life insurance", "Considered buying", "Ever owned", "Own a policy today"], [("%", [v for _, v in fun])], [INDIGO],
       point_colors=[GREY, SKY, INDIGO, MAG], fmt='0"%"', maxv=105, reverse=True, gap=35, fs=7.2, lab_pos=XL_LABEL_POSITION.OUTSIDE_END)
 stat(s, 0.52, Y0+4.0, 1.18, 0.95, ">90%", "protection gap, ages 26–35", CORAL, bs=14, cs=6.8)
-stat(s, 1.76, Y0+4.0, 1.18, 0.95, "66%", "considered buying out of fear; 54% from prudence", MAG, bs=14, cs=6.8)
+stat(s, 1.76, Y0+4.0, 1.18, 0.95, "66%", "considered buying from fear", MAG, bs=14, cs=6.8)
 stat(s, 3.0, Y0+4.0, 1.3, 0.95, "22–40", "ages SBI Life itself says will drive growth", INDIGO, bs=14, cs=6.8)
 
-card(s, 4.55, Y0, 4.45, 2.62, f"PRIMARY RESEARCH · WHO DO YOU TRUST TO EXPLAIN INSURANCE?  (n={N})")
+card(s, 4.55, Y0, 4.45, 2.62, f"WHO DO YOU TRUST TO EXPLAIN INSURANCE?  (n={N})")
 order = sorted(SV["trust"].items(), key=lambda kv: -kv[1]["a_lot"])
 short = {"Family or friends": "Family / friends", "A trained local person": "Trained local person", "Insurance company website / app": "Insurer's app / site", "An agent I know personally": "Agent I know",
          "Comparison website": "Comparison site", "Bank relationship manager": "Bank RM", "YouTube / Instagram creators": "YouTube / Insta"}
@@ -285,10 +289,10 @@ T(s, 11.25, Y0+3.06, 1.6, 0.55, [[B("With Vaada", size=7.5, color=MINT)], [C("�
 card(s, 9.15, Y0+3.74, 3.78, 1.34, "SMARTCARE ON GOOGLE PLAY", tcolor=INDIGO)
 for i, (b, c) in enumerate([("4.2★", "rating"), ("8.47K", "reviews"), ("10L+", "installs")]):
     x = 9.29+i*0.84; T(s, x, Y0+4.02, 0.8, 0.25, [[B(b, size=11, color=INDIGO)]]); T(s, x, Y0+4.26, 0.8, 0.2, [[(c, {"size": 6.5, "color": MUT})]])
-T(s, 11.82, Y0+3.99, 1.05, 0.5, [[C("5 of 8 Quick Services are servicing tasks", MUT, size=6.5)]], ls=1.0)
-T(s, 9.29, Y0+4.55, 3.55, 0.5, [[("Pay, auto-debit, revival, profile, life certificate: all assume a policy already exists. Nothing helps a customer decide how much cover to start with.", {"size": 6.7, "color": TXT})]], ls=1.02)
+T(s, 11.72, Y0+3.99, 1.15, 0.55, [[C("5 of 8 Quick Services are servicing", MUT, size=6.2)]], ls=1.0)
+T(s, 9.29, Y0+4.55, 3.55, 0.5, [[("All five assume a policy already exists. None helps you decide how much cover to start with.", {"size": 6.7, "color": TXT})]], ls=1.02)
 strip(s, 6.52, "SO WHAT", [("Young India does not need convincing (85% aware). It needs ", {}), B("an entry point, a number it can see, and a bill it can carry,", color="FF8DBE"), (" delivered by people and channels it already trusts.", {})], h=0.52)
-footer(s, 2, "Sources: Policybazaar survey Mar 2023 (n=1,651) and IRDAI penetration series, via Statista; Society of Actuaries (Jun 2025) citing Swiss Re; exchange4media, 21 Jan 2026; Google Play (Dec 2026). Primary research: Google Form, own networks, Nov 2026, n=31 (74% aged 45–64, none under 25); under-35 group n=8. Full sources: Annexure 9.")
+footer(s, 2, "Sources: Policybazaar (Mar 2023) and IRDAI, via Statista; Society of Actuaries (Jun 2025); exchange4media (Jan 2026); Google Play. Primary research: own networks, Nov 2026, n=31 (74% aged 45–64, none under 25); under-35s n=8. Full list: Annexure 9.")
 
 # =====================================================================================================
 # 3 · SOLUTION + IMPACT + FEASIBILITY
@@ -308,16 +312,16 @@ for i, (t_, d, heard, built, col) in enumerate(moves):
     T(s, 0.58, y+0.95, 3.85, 0.16, [[B("BUILT ON  ", color=INDIGO, size=6.7), (built, {"size": 6.9, "color": MUT})]], ls=1.0)
 T(s, 4.65, 1.3, 4.1, 0.2, [[B("ONE CUSTOMER, THREE YEARS: ARJUN, 24, PUNE", color=MAG, size=7.2)]])
 R(s, 4.65, 1.55, 4.1, 0.88, fill=WHITE, line=BORD, rad=0.09)
-steps = [("DAY 0", "No policy. Mobile number only"), ("DAY 1", "Promise Map: ₹42.2L → ₹50L"), ("DAY 2", "₹10L at ₹3/day, AutoPay"), ("MONTH 1", "Debit lands day after salary"), ("YEAR 3", "₹38L home loan → raise to ₹80L")]
+steps = [("DAY 0", "No policy; mobile only"), ("DAY 1", "Map: ₹42.2L need"), ("DAY 2", "₹10L at ₹3/day"), ("MONTH 1", "Debit after salary"), ("YEAR 3", "Home loan: ₹80L")]
 R(s, 4.85, 1.755, 3.7, 0.03, fill=GREY, line=None, rad=0.01)
 for i, (a, b) in enumerate(steps):
     x = 4.7+i*0.8; num(s, x+0.31, 1.67, 0.18, "", fill=MAG if i < 4 else INDIGO)
-    T(s, x, 1.9, 0.8, 0.14, [[B(a, size=6, color=INDIGO)]], align="c"); T(s, x+0.02, 2.05, 0.76, 0.36, [[(b, {"size": 5.8, "color": MUT})]], align="c", ls=0.98)
+    T(s, x, 1.88, 0.8, 0.18, [[B(a, size=5.8, color=INDIGO)]], align="c"); T(s, x+0.02, 2.07, 0.76, 0.34, [[(b, {"size": 5.6, "color": MUT})]], align="c", ls=0.98)
 R(s, 4.65, 2.5, 4.1, 2.95, fill=WHITE, line=BORD, rad=0.09)
 ph = 2.3
 for nm_, x, cap, col in zip(["map_sum", "start", "family"], [4.85, 6.17, 7.49], ["Promise Map", "Start small", "Family Key"], [MAG, SKY, MINT]):
     phone(s, nm_, x, 2.58, ph); T(s, x-0.2, 4.93, 1.6, 0.18, [[B(cap, size=7.3, color=col)]], align="c")
-T(s, 4.75, 5.12, 3.9, 0.3, [[(f"Live prototype, English and Hindi: {LIVE}", {"size": 6.2, "color": MUT})]], align="c", ls=1.0)
+T(s, 4.75, 5.1, 3.9, 0.34, [[(f"Live prototype, English and Hindi: {LIVE}", {"size": 5.6, "color": MUT})]], align="c", ls=1.0)
 R(s, 4.65, 5.52, 4.1, 0.9, fill=SOFT, line=None, rad=0.09)
 T(s, 4.8, 5.57, 3.85, 0.8, [[B("Price check  ", color=MAG, size=8), ("₹10 lakh of cover is about ₹1,140 a year (₹95 a month). Every under-35 respondent said they could pay at least ₹3,000 a year, yet half said premiums feel too high. ", {"size": 7.8}), B("The problem is framing, not budget.", size=7.8, color=INDIGO)]], ls=1.03)
 T(s, 8.9, 1.3, 4.0, 0.2, [[B("IMPACT · 3-YEAR BASE CASE (TEAM ESTIMATE)", color=MAG, size=7.2)]])
@@ -339,7 +343,7 @@ T(s, 0.58, 6.52, 1.2, 0.52, [[B("THE PILOT", color="FF8DBE", size=8)]], anchor="
 pc = [("6 months, 2 cities", "one metro and one Tier-2"), ("Who", "SBI salary-account customers, 22–30"), ("How", "against a control group"), ("Scale only if", "map-to-policy ≥3%, opt-outs <10%")]
 for i, (a, b) in enumerate(pc):
     T(s, 1.7+i*2.85, 6.56, 2.75, 0.44, [[B(a, size=7.6, color=WHITE)], [C(b, "D7D3F5", size=7.1)]], anchor="m", ls=1.0)
-footer(s, 3, "Impact is a team estimate (Annexure 2): 33 lakh Promise Maps over 3 years, 55% finish, 3–5% start a policy; average premium ₹4,676 a year; step-ups from earlier cohorts included. APE = annualised premium equivalent. Premiums illustrative for a 24-year-old non-smoker. Sources: Annexure 9.")
+footer(s, 3, "Impact is a team estimate (Annexure 2): 33 lakh Promise Maps, 55% finish, 3–5% start a policy; average premium ₹4,676 a year; step-ups included. APE = annualised premium equivalent. Premiums illustrative (24-year-old non-smoker).")
 
 # =====================================================================================================
 # 4 · THANK YOU
@@ -378,15 +382,15 @@ def annex(no, title, sub):
 # ---- A1 prototype walkthrough
 s = annex(1, "The prototype: today's SmartCare, plus Vaada", "Clickable and bilingual, in a lookalike of the current app. Demo persona: Arjun, 24, first job in Pune, SBI salary account, no policy.")
 shots = [("login_vaada", "1  A door for no-policy customers", "Same login as today plus “No policy yet?”. Mobile number only.", "Kept: SmartCare login, captcha, OTP", MAG),
-         ("map_sum", "2  Promise Map", "Maa–Papa, Riya's fees and an education loan add up to ₹42.2 lakh. “Why this number?” shows the sum.", "New: rules set the number, shown line by line", MAG),
+         ("map_sum", "2  Promise Map", "Maa–Papa, Riya's fees and a loan add up to ₹42.2 lakh. “Why this number?” shows the sum.", "New: rules set the number, shown line by line", MAG),
          ("start", "3  Start small", "₹10 lakh at ₹3 a day, or ₹50 lakh at ₹475 a month. Level cover with Future Proofing.", "New: price as ₹ a day; debit after salary", SKY),
          ("stepup", "4  Grows with you", "SBI sanctions a ₹38 lakh home loan; one tap raises cover to ₹80 lakh.", "New: life-moment prompt, consent-gated", AMBER),
-         ("family", "5  Family Key", "Maa gets the WhatsApp card and the claim kit; she never sees premiums or health answers.", "New: nominee as a user", MINT)]
+         ("family", "5  Family Key", "Maa gets the WhatsApp card and claim kit; she never sees premiums or health answers.", "New: nominee as a user", MINT)]
 for i, (nm_, t_, d, tag, col) in enumerate(shots):
     x = 0.4+i*2.02; R(s, x, 1.38, 1.94, 4.95, fill=WHITE, line=BORD, rad=0.09)
-    phone(s, nm_, x+(1.94-pw(3.45))/2, 1.46, 3.45)
-    T(s, x+0.1, 4.98, 1.76, 0.34, [[B(t_, size=7.6, color=col)]], ls=1.0); T(s, x+0.1, 5.3, 1.76, 0.62, [[(d, {"size": 6.9})]], ls=1.0)
-    T(s, x+0.1, 5.88, 1.76, 0.4, [[B(tag, size=6.4, color=INDIGO)]], ls=1.0)
+    phone(s, nm_, x+(1.94-pw(3.3))/2, 1.46, 3.3)
+    T(s, x+0.1, 4.83, 1.76, 0.36, [[B(t_, size=7.4, color=col)]], ls=1.0); T(s, x+0.1, 5.2, 1.76, 0.7, [[(d, {"size": 6.8})]], ls=1.0)
+    T(s, x+0.1, 5.9, 1.76, 0.4, [[B(tag, size=6.2, color=INDIGO)]], ls=1.0)
 R(s, 10.55, 1.38, 2.38, 4.95, fill=INDIGO, line=None, rad=0.09)
 T(s, 10.72, 1.5, 2.1, 0.2, [[B("BY THE NUMBERS", color="FF8DBE", size=7.5)]])
 for i, (b, c) in enumerate([("18", "screens, including every existing SmartCare tab"), ("2", "languages: English and Hindi (346 strings each)"), ("0", "API calls, servers or ₹ to run the demo"), ("7", "guided jumps in the demo panel"), ("3", "consents, each off by default")]):
@@ -427,8 +431,8 @@ ass = [("Premium", "₹8.8 per lakh per month, +8% for Future Proofing. Illustra
        ("Step-up", "₹35 lakh added on average, at ₹3,992 a year."), ("Cost, ₹14 cr", "Build and integration ₹4 cr, advisor and branch capacity ₹6 cr, messaging and AI ₹2 cr, measurement ₹2 cr."),
        ("Not counted", "Renewals. A 24-year-old pays about ₹1.7 lakh over 36 years; first-year value at 27.5% VNB margin is ≈₹11 cr."), ("Reach", "20 lakh Maps in Year 3 = 1.9% of YONO's 10.5 cr registered (not active) users.")]
 for i, (a, b) in enumerate(ass):
-    x = 6.8+(i % 2)*3.1; y = 3.92+(i//2)*0.82; R(s, x, y, 3.03, 0.76, fill=WHITE, line=BORD, rad=0.07)
-    T(s, x+0.1, y+0.05, 2.85, 0.68, [[B(a, size=7.4, color=MAG)], [(b, {"size": 7.1})]], ls=1.0, after=1)
+    x = 6.8+(i % 2)*3.1; y = 3.92+(i//2)*0.84; R(s, x, y, 3.03, 0.8, fill=WHITE, line=BORD, rad=0.07)
+    T(s, x+0.1, y+0.04, 2.85, 0.74, [[B(a, size=7.4, color=MAG)], [(b, {"size": 7.1})]], ls=1.0, after=1)
 strip(s, 6.5, "READ THIS AS", [("a scoping model, not a forecast. ", {}), B("Reach, conversion and cost are the three levers; the pilot exists to replace each with a measured number.", color="FF8DBE")], h=0.5)
 footer(s, 6, "Team estimates, illustrative. APE = annualised premium equivalent. VNB margin 27.5% and YONO 10.5 cr users as reported for FY26 and Q1 FY27 (Annexure 9). Sensitivity changes only the Year-3 conversion rate.")
 
@@ -453,7 +457,7 @@ chart(s, XL_CHART_TYPE.BAR_STACKED_100, 5.15, 2.9, 3.95, 3.5, [k for k, _ in ord
 card(s, 9.24, 2.65, 3.69, 1.9, "HOW WOULD YOU PREFER TO BUY?  (n=31)")
 pb = SV["prefer_buy"]
 hbars(s, 9.36, 2.93, 3.5, [("In person with an agent", pb["In person with an agent, who also helps me pay"], INDIGO, "17"), ("Fully online by myself", pb["Fully online by myself"], SKY, "8"), ("At my bank branch", pb["At my bank branch"], MAG, "4"),
-                         ("Agent on phone or WhatsApp", pb["Talk to an agent on phone / WhatsApp, then pay online"], AMBER, "2")], rowh=0.24, labw=1.75, maxv=17)
+                         ("Agent by phone", pb["Talk to an agent on phone / WhatsApp, then pay online"], AMBER, "2")], rowh=0.24, labw=1.75, maxv=17)
 T(s, 9.36, 3.92, 3.5, 0.58, [[B("Last policy bought: ", size=6.7, color=INDIGO), (f"16 of 23 through an agent, 4 through a bank, 2 online. Only {pb['Fully online by myself']} of 31 want to go fully online.", {"size": 6.7, "color": MUT})]], ls=1.02)
 card(s, 9.24, 4.63, 3.69, 1.8, "WHAT THIS MEANS FOR VAADA", tcolor=MAG)
 for i, (a, b) in enumerate([("People first.", "A person confirms every sale; AI sits behind."), ("WhatsApp, not apps.", "23 of 31 are very comfortable reading it."), ("Voice bots lose.", "13 of 31 are not comfortable with one."), ("Bank is a bridge.", "Only 7 of 31 trust their RM a lot; use salary data, not a sales pitch.")]):
@@ -463,18 +467,18 @@ footer(s, 7, f"Source: Team Challengers primary survey, Google Form, Nov 2026, n
 
 # ---- A4 research 2
 s = annex(4, "Primary research (2/3): what stops people, what they can pay, what worries them", "Barriers, lapses and money, from the same 31 respondents. The pattern: forgetting and framing, not refusal.")
-card(s, 0.4, 1.38, 4.1, 2.45, "WHAT STOPS OR STOPPED YOU?  (the 15 who named a barrier)")
+card(s, 0.4, 1.38, 4.1, 2.45, "WHAT STOPS YOU?  (15 who named a barrier)")
 bl = sorted(SV["barriers"].items(), key=lambda kv: -kv[1]); nm_map = {"Premiums feel too high": "Premiums feel too high", "No urgency – will do it later": "No urgency, will do it later", "Prefer FD / gold / mutual funds / property": "Prefer FD / gold / MF / property",
       "No spare money right now": "No spare money right now", "Family decides (not me)": "Family decides, not me", "Not sure the claim will actually be paid": "Not sure the claim will be paid", "I do not understand the products": "Do not understand products",
       "Fear of being mis-sold by agents": "Fear of being mis-sold", "Paperwork or medical tests are a hassle": "Paperwork / medicals a hassle"}
 bl = [(k, v) for k, v in bl if k in nm_map]; bcol = [MAG, CORAL, AMBER, SKY, INDIGO, MINT, GREY, GREY, GREY]
 hbars(s, 0.52, 1.67, 3.9, [(nm_map[k], v, bcol[i], f"{v}") for i, (k, v) in enumerate(bl)], rowh=0.225, labw=2.0, maxv=7)
-card(s, 4.62, 1.38, 4.1, 2.45, "WHAT WOULD MAKE YOU TRUST A SELLER?  (pick up to 3, n=31)")
+card(s, 4.62, 1.38, 4.1, 2.45, "WHAT MAKES YOU TRUST A SELLER?  (up to 3)")
 td = sorted(SV["trust_drivers"].items(), key=lambda kv: -kv[1]); tm = {"Shows an insurer ID and licence": "Shows insurer ID and licence", "She is known to my family / community": "Known to my family / community", "Explains in my language": "Explains in my language",
       "Helps with claims": "Helps with claims", "Does not push a high premium": "Does not push a high premium", "Gives a simple written summary": "Gives a simple written summary", "Backed by an insurer I trust": "Backed by an insurer I trust"}
 hbars(s, 4.74, 1.67, 3.9, [(tm[k], v, [INDIGO, INDIGO, SKY, SKY, MAG, MAG, GREY][i], str(v)) for i, (k, v) in enumerate(td)], rowh=0.255, labw=2.1, maxv=16)
-T(s, 4.74, 3.5, 3.9, 0.3, [[B("Licence and a known face tie for first. ", size=6.5, color=INDIGO), ("Vaada shows both on every screen.", {"size": 6.5, "color": MUT})]], ls=1.0)
-card(s, 8.84, 1.38, 4.09, 2.45, "WHAT WORRIES YOU ABOUT AI IN INSURANCE?  (pick up to 2)")
+T(s, 4.74, 3.47, 3.9, 0.36, [[B("Licence and a known face tie for first. ", size=6.2, color=INDIGO), ("Vaada shows both on every screen.", {"size": 6.2, "color": MUT})]], ls=1.0)
+card(s, 8.84, 1.38, 4.09, 2.45, "WHAT WORRIES YOU ABOUT AI?  (up to 2)")
 aw = SV["ai_worry"]
 hbars(s, 8.96, 1.67, 3.9, [("My data privacy", aw["My data privacy"], MAG, f"{aw['My data privacy']}"), ("Wrong or biased advice", aw["Wrong or biased advice"], CORAL, f"{aw['Wrong or biased advice']}"), ("I want a human to decide", aw["I want a human to decide"], AMBER, f"{aw['I want a human to decide']}"),
                          ("Do not understand how it works", aw["I do not understand how it works"], GREY, "1"), ("Nothing: not worried", aw["Nothing – I am not worried"], GREY, "1")], rowh=0.25, labw=2.0, maxv=22)
@@ -548,7 +552,7 @@ footer(s, 10, "Screenshots: SBI Life SmartCare on Google Play (public listing), 
 
 # ---- A7 market
 s = annex(7, "Market: why SBI Life is the right insurer to ship Vaada, and why now", "Public data, charted. SBI Life leads private insurers on scale and bank distribution; its experience score and young-customer reach are where Vaada adds most.")
-card(s, 0.4, 1.38, 4.1, 2.62, "PRIVATE LIFE INSURERS BY NEW BUSINESS PREMIUM, FY25  (₹ bn)")
+card(s, 0.4, 1.38, 4.1, 2.62, "PRIVATE INSURERS BY NEW PREMIUM, FY25 (₹ bn)")
 nbmap = {"SBI Life Insurance Company": "SBI Life", "HDFC Life Insurance Company": "HDFC Life", "ICICI Prudential Life Insurance Company": "ICICI Pru", "Bajaj Allianz Life Insurance Company": "Bajaj Allianz",
          "MaxLife Insurance Company": "Max Life", "TATA AIA Life Insurance Company": "Tata AIA", "Aditya Birla Sun Life Insurance Company": "ABSL", "Kotak Mahindra Life Insurance": "Kotak Life"}
 nb = [(nbmap.get(n, n), v) for n, v in MK["nbp_fy25"] if n in nbmap]
@@ -559,7 +563,7 @@ chart(s, XL_CHART_TYPE.BAR_CLUSTERED, 4.65, 1.62, 4.05, 2.35, [n for n, _ in nps
 card(s, 8.84, 1.38, 4.09, 2.62, "LIC vs PRIVATE INSURERS: SHARE OF MARKET, %")
 sl = MK["share_lic_private"]
 chart(s, XL_CHART_TYPE.COLUMN_STACKED, 8.87, 1.62, 4.03, 2.35, [a.replace("FY 20", "FY") for a, _, _ in sl], [("LIC", [round(b) for _, b, _ in sl]), ("Private", [round(c) for _, _, c in sl])], [GREY, INDIGO], legend=True, gap=40, overlap=100, fs=7, lab_colors=[TXT, WHITE])
-card(s, 0.4, 4.1, 4.1, 2.33, "HOW LIFE INSURANCE IS BOUGHT: SHARE OF NEW BUSINESS, %")
+card(s, 0.4, 4.1, 4.1, 2.33, "HOW IT IS BOUGHT: SHARE OF NEW BUSINESS, %")
 chn = MK["channels"]
 chart(s, XL_CHART_TYPE.COLUMN_STACKED, 0.43, 4.34, 4.05, 2.07, [a.replace("FY 20", "FY") for a, *_ in chn], [("Banca", [r[2] for r in chn]), ("Agency", [r[1] for r in chn]), ("Direct", [r[5] for r in chn]), ("Other", [r[3]+r[4] for r in chn])],
       [MAG, INDIGO, SKY, GREY], legend=True, gap=40, overlap=100, fs=6.8, lab_colors=[WHITE, WHITE, WHITE, TXT], lab_size=6.5)
@@ -567,11 +571,11 @@ card(s, 4.62, 4.1, 4.1, 2.33, "SBI LIFE FY26 SCORECARD", tcolor=INDIGO)
 sc = [("₹242.7 bn", "APE, +13%"), ("₹66.7 bn", "value of new business"), ("27.5%", "VNB margin"), ("≈60%", "of APE via banca"), ("₹4,622 cr", "protection NBP"), ("3.1 lakh", "agents")]
 for i, (b, c) in enumerate(sc): stat(s, 4.74+(i % 3)*1.3, 4.42+(i//3)*0.95, 1.24, 0.88, b, c, MAG if i in (2, 3) else INDIGO, bs=11, cs=6.4)
 card(s, 8.84, 4.1, 4.09, 2.33, "WHY NOW", tcolor=MINT)
-for i, (a, b) in enumerate([("Product ready.", "Smart Shield Plus with Future Proofing launched Aug 2025."), ("Brand ready.", "“Karo poore apne iraade, Apno se kiye sabhi vaade” and the Jolly & Polly campaign frame insurance as an enabler (Jan 2026)."),
+for i, (a, b) in enumerate([("Product ready.", "Smart Shield Plus with Future Proofing launched Aug 2025."), ("Brand ready.", "“Karo poore apne iraade…” and Jolly & Polly frame insurance as an enabler (Jan 2026)."),
                             ("Customers ready.", "Rural internet users 548 mn vs urban 410 mn (2025); SBI Life's CEO names the 22–40s as the growth cohort."), ("Rails ready.", "UPI AutoPay, DPDP consent norms, and Bima Sugam, live since Dec 2026.")]):
     T(s, 8.98, 4.37+i*0.51, 3.85, 0.5, [[B(a+" ", size=7.2, color=MINT), (b, {"size": 7.2})]], ls=1.0)
 strip(s, 6.52, "SO WHAT", [("SBI Life sells ≈60% of its business through bank partners, yet 55% of our respondents still want a person beside them. ", {}), B("Vaada fits that grain: a bank-led first salary, a person at the last step.", color="FF8DBE")], h=0.5)
-footer(s, 11, "Sources: IRDAI annual report 2025, Hansa Research / Media Infoline 2023, LIC investor presentation Feb 2025, Benori Knowledge 2022 (all via Statista); SBI Life FY26 results as reported by Emkay, Angel One and JM Financial; exchange4media Jan 2026. Channel data ends FY22; the ≈60% banca figure is SBI Life's own FY26 mix.")
+footer(s, 11, "Sources: IRDAI 2025, Hansa Research 2023, LIC (Feb 2025), Benori Knowledge 2022 (all via Statista); SBI Life FY26 results per Emkay, Angel One, JM Financial. Channel data ends FY22; ≈60% banca is SBI Life's own FY26 mix.")
 
 # ---- A8 risks and pilot
 s = annex(8, "Risks, safeguards and the 6-month pilot plan", "What could go wrong, what we built to stop it, and how we will know. Every gate is a number the pilot can measure.")
