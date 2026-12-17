@@ -1,0 +1,403 @@
+{
+ "penetration_life": [
+  [
+   "Life",
+   "Non-life"
+  ],
+  [
+   "FY 2002",
+   2.15
+  ],
+  [
+   "FY 2003",
+   2.59
+  ],
+  [
+   "FY 2004",
+   2.26
+  ],
+  [
+   "FY 2005",
+   2.53
+  ],
+  [
+   "FY 2006",
+   2.53
+  ],
+  [
+   "FY 2007",
+   4.1
+  ],
+  [
+   "FY 2008",
+   4
+  ],
+  [
+   "FY 2009",
+   4
+  ],
+  [
+   "FY 2010",
+   4.6
+  ],
+  [
+   "FY 2011",
+   4.4
+  ],
+  [
+   "FY 2012",
+   3.4
+  ],
+  [
+   "FY 2013",
+   3.17
+  ],
+  [
+   "FY 2014",
+   3.1
+  ],
+  [
+   "FY 2015",
+   2.6
+  ],
+  [
+   "FY 2016",
+   2.72
+  ],
+  [
+   "FY 2017",
+   2.72
+  ],
+  [
+   "FY 2018",
+   2.76
+  ],
+  [
+   "FY 2019",
+   2.74
+  ],
+  [
+   "FY 2020",
+   2.82
+  ],
+  [
+   "FY 2021",
+   3.2
+  ],
+  [
+   "FY 2022",
+   3.2
+  ],
+  [
+   "FY 2023",
+   3
+  ],
+  [
+   "FY 2024",
+   2.8
+  ],
+  [
+   "FY 2025",
+   2.7
+  ]
+ ],
+ "funnel": [
+  [
+   "Awareness",
+   85
+  ],
+  [
+   "Consideration",
+   55
+  ],
+  [
+   "Ever owned",
+   33
+  ],
+  [
+   "Currently owned",
+   28
+  ]
+ ],
+ "reasons": [
+  [
+   "Promotions and commercials",
+   85
+  ],
+  [
+   "Fear",
+   66
+  ],
+  [
+   "Financial prudence",
+   54
+  ]
+ ],
+ "nbp_fy25": [
+  [
+   "Life Insurance Corporation of India",
+   2267.85
+  ],
+  [
+   "SBI Life Insurance Company",
+   355.77
+  ],
+  [
+   "HDFC Life Insurance Company",
+   333.65
+  ],
+  [
+   "ICICI Prudential Life Insurance Company",
+   232.31
+  ],
+  [
+   "Bajaj Allianz Life Insurance Company",
+   122.93
+  ],
+  [
+   "MaxLife Insurance Company",
+   121.74
+  ],
+  [
+   "TATA AIA Life Insurance Company",
+   103.22
+  ],
+  [
+   "Aditya Birla Sun Life Insurance Company",
+   102.2
+  ],
+  [
+   "Kotak Mahindra Life Insurance",
+   82.14
+  ],
+  [
+   "PNB Metlife India Insurance Company",
+   46.95
+  ],
+  [
+   "Star Union Dai-ichi Life Insurance Company",
+   42.97
+  ],
+  [
+   "Canara HSBC OBC Life Insurance Company",
+   31.22
+  ],
+  [
+   "IndiaFirst Life Insurance Company",
+   29.73
+  ],
+  [
+   "Shriram Life Insurance Company",
+   22.77
+  ],
+  [
+   "Ageas Federal Life Insurance Company",
+   13.38
+  ],
+  [
+   "Reliance Nippon Life Insurance Company",
+   12.45
+  ],
+  [
+   "Pramerica Life Insurance Company",
+   12.33
+  ],
+  [
+   "Future Generali India Life Insurance Company",
+   11.93
+  ],
+  [
+   "Bharti AXA Life Insurance Company",
+   7.42
+  ],
+  [
+   "Edelweiss Tokio Life Insurance Company",
+   6.07
+  ],
+  [
+   "Aviva Life Insurance Company India",
+   3.05
+  ]
+ ],
+ "share_lic_private": [
+  [
+   "FY 2017",
+   71.81,
+   28.19
+  ],
+  [
+   "FY 2018",
+   69.36,
+   30.64
+  ],
+  [
+   "FY 2019",
+   66.42,
+   33.58
+  ],
+  [
+   "FY 2020",
+   66.22,
+   33.78
+  ],
+  [
+   "FY 2021",
+   64.14,
+   35.86
+  ],
+  [
+   "FY 2022",
+   63.25,
+   36.75
+  ],
+  [
+   "FY 2023",
+   62.58,
+   37.42
+  ],
+  [
+   "FY 2024",
+   58.87,
+   41.13
+  ]
+ ],
+ "channels": [
+  [
+   "FY 2017",
+   30,
+   54,
+   3,
+   3,
+   10
+  ],
+  [
+   "FY 2018",
+   28,
+   54,
+   3,
+   3,
+   12
+  ],
+  [
+   "FY 2019",
+   25,
+   55,
+   3,
+   3,
+   14
+  ],
+  [
+   "FY 2020",
+   25,
+   53,
+   3,
+   3,
+   16
+  ],
+  [
+   "FY 2021",
+   23,
+   55,
+   3,
+   3,
+   16
+  ],
+  [
+   "FY 2022",
+   23,
+   55,
+   3,
+   3,
+   16
+  ]
+ ],
+ "nps": [
+  [
+   "ICICI Prudential",
+   62
+  ],
+  [
+   "HDFC Life",
+   59
+  ],
+  [
+   "Max Life",
+   59
+  ],
+  [
+   "Tata Aia",
+   58
+  ],
+  [
+   "SBI Life",
+   57
+  ],
+  [
+   "Bajaj Allianz",
+   56
+  ],
+  [
+   "Bharti AXA",
+   55
+  ],
+  [
+   "Aditya Birla capital",
+   54
+  ],
+  [
+   "Kotak Life",
+   49
+  ],
+  [
+   "LIC",
+   47
+  ]
+ ],
+ "internet": [
+  [
+   "2017",
+   295,
+   186
+  ],
+  [
+   "2018",
+   315,
+   251
+  ],
+  [
+   "2019",
+   310,
+   264
+  ],
+  [
+   "2020",
+   335,
+   304
+  ],
+  [
+   "2021",
+   294,
+   352
+  ],
+  [
+   "2022",
+   360,
+   399
+  ],
+  [
+   "2023",
+   378,
+   442
+  ],
+  [
+   "2024",
+   398,
+   488
+  ],
+  [
+   "2025",
+   410,
+   548
+  ]
+ ]
+}

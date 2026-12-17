@@ -1,0 +1,230 @@
+{
+ "n": 31,
+ "age": {
+  "25–34": 8,
+  "45–54": 15,
+  "55–64": 8
+ },
+ "metro": 17,
+ "tier23": 14,
+ "occupation": {
+  "Salaried – private job": 12,
+  "Salaried – government / PSU": 7,
+  "Other": 1,
+  "Homemaker": 5,
+  "Own business / self-employed": 4,
+  "Student": 1,
+  "Retired": 1
+ },
+ "insured": 23,
+ "language": {
+  "English": 16,
+  "Hindi": 15
+ },
+ "trust": {
+  "Family or friends": {
+   "a_lot": 19,
+   "somewhat": 8,
+   "not_much": 4
+  },
+  "An agent I know personally": {
+   "a_lot": 10,
+   "somewhat": 10,
+   "not_much": 11
+  },
+  "Bank relationship manager": {
+   "a_lot": 7,
+   "somewhat": 13,
+   "not_much": 11
+  },
+  "Insurance company website / app": {
+   "a_lot": 10,
+   "somewhat": 6,
+   "not_much": 15
+  },
+  "Comparison website": {
+   "a_lot": 9,
+   "somewhat": 7,
+   "not_much": 15
+  },
+  "YouTube / Instagram creators": {
+   "a_lot": 3,
+   "somewhat": 9,
+   "not_much": 19
+  },
+  "A trained local person": {
+   "a_lot": 12,
+   "somewhat": 8,
+   "not_much": 11
+  }
+ },
+ "comfort": {
+  "Reading WhatsApp text": {
+   "very": 23,
+   "ok": 8,
+   "not": 0
+  },
+  "Voice notes in my language": {
+   "very": 9,
+   "ok": 13,
+   "not": 9
+  },
+  "Typing to a chatbot": {
+   "very": 8,
+   "ok": 13,
+   "not": 10
+  },
+  "Voice bot on a call": {
+   "very": 5,
+   "ok": 13,
+   "not": 13
+  },
+  "Agent using an AI app": {
+   "very": 13,
+   "ok": 7,
+   "not": 11
+  }
+ },
+ "prefer_buy": {
+  "Fully online by myself": 8,
+  "In person with an agent, who also helps me pay": 17,
+  "At my bank branch": 4,
+  "Talk to an agent on phone / WhatsApp, then pay online": 2
+ },
+ "how_bought": {
+  "None": 8,
+  "Through an agent (known to me / my family)": 16,
+  "Online myself (company website or app)": 2,
+  "Through a bank (branch or relationship manager)": 4,
+  " Someone known": 1
+ },
+ "ai_consider": {
+  "4.0": 6,
+  "3.0": 7,
+  "2.0": 7,
+  "5.0": 3,
+  "1.0": 8
+ },
+ "ai_worry": {
+  "My data privacy": 22,
+  "Wrong or biased advice": 11,
+  "I want a human to decide": 10,
+  "I do not understand how it works": 1,
+  "Nothing – I am not worried": 1
+ },
+ "lapse": {
+  "None": 8,
+  "Never – always paid on time": 18,
+  "Paid late a few times but continued": 5
+ },
+ "lapse_reason": {
+  "Forgot / no reminder": 5,
+  "Needed the money elsewhere": 2
+ },
+ "help_pay": {
+  "WhatsApp reminder in my language": 10,
+  "UPI AutoPay (auto-debit)": 6,
+  "Agent visit or call before the due date": 5,
+  "Simple summary of what I paid and what is covered": 5,
+  "Due date matched to my income cycle (salary / harvest)": 1
+ },
+ "pay_pref": {
+  "UPI AutoPay (auto-debit)": 8,
+  "Bank auto-debit (NACH / ECS)": 10,
+  "UPI – I pay manually each time": 9,
+  "Card": 1,
+  "Cash / cheque via agent": 3
+ },
+ "afford": {
+  "₹3,000 – ₹6,000": 7,
+  "₹6,000 – ₹12,000": 6,
+  "₹12,000 – ₹24,000": 7,
+  "Above ₹24,000": 5,
+  "Below ₹3,000": 1,
+  "I cannot afford any right now": 5
+ },
+ "barriers": {
+  "Premiums feel too high": 6,
+  "No urgency – will do it later": 6,
+  "Prefer FD / gold / mutual funds / property": 6,
+  "No spare money right now": 4,
+  "Family decides (not me)": 4,
+  "Not sure the claim will actually be paid": 3,
+  "I do not understand the products": 2,
+  "Fear of being mis-sold by agents": 2,
+  "Paperwork or medical tests are a hassle": 1
+ },
+ "trust_drivers": {
+  "Shows an insurer ID and licence": 15,
+  "She is known to my family / community": 15,
+  "Explains in my language": 13,
+  "Helps with claims": 10,
+  "Does not push a high premium": 9,
+  "Gives a simple written summary": 9,
+  "Backed by an insurer I trust": 4
+ },
+ "young_n": 8,
+ "older_n": 23,
+ "young": {
+  "whatsapp_very": 7,
+  "ai_agent_very": 5,
+  "ai_agent_ok_or_very": 8,
+  "upi_autopay": 6,
+  "privacy": 7,
+  "barriers": {
+   "Premiums feel too high": 4,
+   "Prefer FD / gold / mutual funds / property": 3,
+   "No urgency – will do it later": 2,
+   "No spare money right now": 1,
+   "Fear of being mis-sold by agents": 1,
+   "Family decides (not me)": 1
+  },
+  "uninsured": 3,
+  "afford": {
+   "₹3,000 – ₹6,000": 2,
+   "₹6,000 – ₹12,000": 4,
+   "₹12,000 – ₹24,000": 2
+  },
+  "prefer_buy": {
+   "Fully online by myself": 3,
+   "At my bank branch": 2,
+   "In person with an agent, who also helps me pay": 3
+  },
+  "trust_family": 3,
+  "trust_app": 2
+ },
+ "older": {
+  "whatsapp_very": 16,
+  "ai_agent_very": 8,
+  "upi_autopay": 2,
+  "privacy": 15,
+  "trust_family": 16,
+  "trust_app": 8
+ },
+ "quotes": [
+  [
+   "If it's hassle-free and doesn't give me a 1000 notifications every day.",
+   "Student, 25–34, Odisha"
+  ],
+  [
+   "Better benefits and clear terms and coverage.",
+   "Salaried, 25–34, Maharashtra"
+  ],
+  [
+   "A user-friendly platform.",
+   "Salaried, 25–34, Uttar Pradesh"
+  ],
+  [
+   "Inform me through a WhatsApp message, where you do not feel disturbed by anyone.",
+   "Homemaker, 45–54, Uttar Pradesh"
+  ],
+  [
+   "A known person explaining it well.",
+   "Salaried, 45–54, Maharashtra"
+  ],
+  [
+   "Door-step facility by a knowledgeable agent.",
+   "Government employee, 45–54, Uttar Pradesh"
+  ]
+ ]
+}

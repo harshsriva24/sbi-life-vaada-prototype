@@ -10,9 +10,10 @@ Young India is aware of life insurance (85%) but few own it (28%). SmartCare beg
 ## What is in this folder
 | Path | What it is |
 |---|---|
-| `deck/SBI_Life_IdeationX3_Vaada_TeamChallengers.pdf` | The submission: cover, 2 content slides, thank-you, 5 annexures (PPTX alongside, editable) |
+| `deck/SBI_Life_IdeationX3_Vaada_TeamChallengers.pdf` | The submission: cover, 2 content slides, thank-you, 9 annexures (PPTX alongside, editable, Montserrat font, native charts) |
 | `docs/` | Clickable prototype in a lookalike of the current SmartCare app (English and Hindi). See `docs/README.md` |
 | `research/impact_model.xlsx` | 3-year impact model with live formulas; change an input and everything recalculates |
+| `research/survey_summary.json`, `market_data.json` | Aggregated survey counts and public market series that feed the deck's charts (`survey_summary.py` and `market_data.py` regenerate them; raw survey rows and Statista files stay private) |
 | `research/SBI_Life_research_notes.md` | Sources, SmartCare teardown, how this differs from other ideas |
 | `deck/build_deck.py`, `capture_screens.py`, `impact_model.py` | Scripts that regenerate the deck, the phone screenshots and the model |
 
