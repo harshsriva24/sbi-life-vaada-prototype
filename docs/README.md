@@ -4,9 +4,12 @@ A clickable, phone-sized prototype of **Vaada**, a concept add-on inside the SBI
 
 > Concept only. Not an official SBI Life app. Demo data only. No real login, no payments, nothing leaves your browser.
 
-## Run it
+## Try it
+Live: https://harshsriva24.github.io/sbi-life-vaada-prototype/
+
+Or run it locally:
 ```bash
-python3 -m http.server 8765 --directory prototype
+python3 -m http.server 8765 --directory docs
 ```
 Open http://localhost:8765. On a laptop it shows an iPhone frame with a demo guide on the left; on a phone it fills the screen. Use the **English / हिन्दी** switch on the login screen.
 

@@ -1,5 +1,5 @@
 # Captures phone-frame screenshots of the live prototype for the deck (transparent corners, 2x).
-# Run:  python3 -m http.server 8766 --bind 127.0.0.1 --directory ../prototype   (in another terminal), then  python3 capture_screens.py
+# Run:  python3 -m http.server 8766 --bind 127.0.0.1 --directory ../docs   (in another terminal), then  python3 capture_screens.py
 import asyncio, pathlib
 from playwright.async_api import async_playwright
 URL = "http://127.0.0.1:8766/index.html"

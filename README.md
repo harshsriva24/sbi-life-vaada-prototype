@@ -11,14 +11,17 @@ Young India is aware of life insurance (85%) but few own it (28%). SmartCare beg
 | Path | What it is |
 |---|---|
 | `deck/SBI_Life_IdeationX3_Vaada_TeamChallengers.pdf` | The submission: cover, 2 content slides, thank-you, 5 annexures (PPTX alongside, editable) |
-| `prototype/` | Clickable prototype in a lookalike of the current SmartCare app (English and Hindi). See `prototype/README.md` |
+| `docs/` | Clickable prototype in a lookalike of the current SmartCare app (English and Hindi). See `docs/README.md` |
 | `research/impact_model.xlsx` | 3-year impact model with live formulas; change an input and everything recalculates |
 | `research/SBI_Life_research_notes.md` | Sources, SmartCare teardown, how this differs from other ideas |
 | `deck/build_deck.py`, `capture_screens.py`, `impact_model.py` | Scripts that regenerate the deck, the phone screenshots and the model |
 
-## Run the prototype
+## Try the prototype
+Live: https://harshsriva24.github.io/sbi-life-vaada-prototype/
+
+Or run it locally:
 ```bash
-python3 -m http.server 8765 --directory prototype
+python3 -m http.server 8765 --directory docs
 ```
 Then open http://localhost:8765. No install, no API key, no cost.
 

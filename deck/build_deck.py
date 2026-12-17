@@ -13,7 +13,7 @@ import impact_model as IM
 
 HERE = pathlib.Path(__file__).parent; ROOT = HERE.parent
 A = HERE/"assets"; TEAM = ROOT/"assets"/"team"; LOGO = ROOT/"assets"/"logos"
-PROTO_URL = "github.com/harshsriva24/sbi-life-vaada-prototype"      # updated after the repo is created
+PROTO_URL = "harshsriva24.github.io/sbi-life-vaada-prototype"      # updated after the repo is created
 FONT = "Arial"
 M = IM.compute(); R3 = M['rows']; TOT = M['tot']
 
